@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mining Rover Simulation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="info">
+        <h1>Mining Rover Simulation</h1>
+        <div class="controls-info">
+            <p><strong>Controls:</strong> WASD or Arrow Keys to move | Space to stop</p>
+        </div>
+    </div>
+
+    <div id="telemetry">
+        <div class="telemetry-panel">
+            <h3>Rover Telemetry</h3>
+            <div class="telemetry-item">
+                <span class="label">Speed:</span>
+                <span id="speed">0.0</span> m/s
+            </div>
+            <div class="telemetry-item">
+                <span class="label">Position:</span>
+                <span id="position">0, 0, 0</span>
+            </div>
+        </div>
+
+        <div class="sensor-panel">
+            <h3>Gas Sensors</h3>
+            <div class="sensor-item">
+                <span class="label">CO (MQ-7):</span>
+                <span id="co-level" class="sensor-value safe">0</span> ppm
+                <div class="sensor-bar">
+                    <div id="co-bar" class="bar-fill"></div>
+                </div>
+            </div>
+            <div class="sensor-item">
+                <span class="label">Methane (MQ-4):</span>
+                <span id="methane-level" class="sensor-value safe">0</span> ppm
+                <div class="sensor-bar">
+                    <div id="methane-bar" class="bar-fill"></div>
+                </div>
+            </div>
+            <div class="sensor-item">
+                <span class="label">Smoke (MQ-2):</span>
+                <span id="smoke-level" class="sensor-value safe">0</span> ppm
+                <div class="sensor-bar">
+                    <div id="smoke-bar" class="bar-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-panel">
+            <h3>Status</h3>
+            <div id="warnings"></div>
+        </div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="rover.js"></script>
+</body>
+</html>

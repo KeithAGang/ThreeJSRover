@@ -1,0 +1,143 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    background: #000;
+    color: #0f0;
+}
+
+#info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    border: 2px solid #0f0;
+    border-radius: 5px;
+    z-index: 100;
+}
+
+#info h1 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #0f0;
+}
+
+.controls-info p {
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+#telemetry {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 300px;
+    z-index: 100;
+}
+
+.telemetry-panel,
+.sensor-panel,
+.status-panel {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #0f0;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #0f0;
+    border-bottom: 1px solid #0f0;
+    padding-bottom: 5px;
+}
+
+.telemetry-item,
+.sensor-item {
+    margin: 8px 0;
+    font-size: 13px;
+}
+
+.label {
+    display: inline-block;
+    width: 120px;
+    color: #0f0;
+}
+
+.sensor-value {
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+.sensor-value.safe {
+    background: rgba(0, 255, 0, 0.2);
+    color: #0f0;
+}
+
+.sensor-value.warning {
+    background: rgba(255, 255, 0, 0.2);
+    color: #ff0;
+}
+
+.sensor-value.danger {
+    background: rgba(255, 0, 0, 0.2);
+    color: #f00;
+}
+
+.sensor-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(0, 255, 0, 0.1);
+    border: 1px solid #0f0;
+    border-radius: 4px;
+    margin-top: 5px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0%;
+    background: #0f0;
+    transition: width 0.3s, background 0.3s;
+}
+
+.bar-fill.warning {
+    background: #ff0;
+}
+
+.bar-fill.danger {
+    background: #f00;
+}
+
+#warnings {
+    min-height: 20px;
+}
+
+.warning-message {
+    background: rgba(255, 0, 0, 0.3);
+    color: #f00;
+    padding: 5px;
+    margin: 5px 0;
+    border-left: 3px solid #f00;
+    font-size: 12px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.5; }
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100vh;
+}
